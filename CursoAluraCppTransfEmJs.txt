@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Brincadeira: Acertar o Número</title>
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --accent: #6ee7b7;
+            --muted: #94a3b8;
+            --danger: #fb7185;
+            --glass: rgba(255, 255, 255, 0.04);
+            font-size: 16px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial
+        }
+
+        body {
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(110, 231, 183, 0.06), transparent),
+                radial-gradient(800px 400px at 90% 90%, rgba(99, 102, 241, 0.04), transparent),
+                var(--bg);
+            color: #e6eef6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 760px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        header {
+            grid-column: 1/-1;
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #60a5fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #052022
+        }
+
+        h1 {
+            font-size: 20px;
+            margin: 0
+        }
+
+        p.sub {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .game-area {
+            padding: 8px 0
+        }
+
+        .controls {
+            background: var(--glass);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 6px
+        }
+
+        select,
+        input[type=number] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.02);
+            color: inherit;
+            font-size: 15px
+        }
+
+        .row {
+            display: flex;
+            gap: 12px
+        }
+
+        .row>* {
+            flex: 1
+        }
+
+        button {
+            cursor: pointer;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(90deg, var(--accent), #60a5fa);
+            color: #043233;
+            font-weight: 600
+        }
+
+        button.secondary {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--accent)
+        }
+
+        .status {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        .big {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: 2px
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .log {
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.45
+        }
+
+        .footer {
+            grid-column: 1/-1;
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        /* right column */
+        .panel {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        .panel h3 {
+            margin: 0 0 8px 0
+        }
+
+        .meter {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 999px;
+            overflow: hidden
+        }
+
+        .meter>i {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #34d399, #60a5fa)
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px
+        }
+
+        .msg {
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px
+        }
+
+        .msg.ok {
+            background: rgba(34, 197, 94, 0.08);
+            color: #bbf7d0
+        }
+
+        .msg.warn {
+            background: rgba(250, 204, 21, 0.06);
+            color: #fef3c7
+        }
+
+        .msg.err {
+            background: rgba(239, 68, 68, 0.06);
+            color: #fecaca
+        }
+
+        @media (max-width:800px) {
+            .card {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                width: 48px;
+                height: 48px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card" role="main">
+        <header>
+            <div class="logo">#</div>
+            <div>
+                <h1>Brincadeira: Acertar o Número</h1>
+                <p class="sub">Escolha a dificuldade, tente adivinhar o número aleatório (0 a 4) e ganhe pontos!</p>
+            </div>
+        </header>
+
+        <section class="game-area">
+            <div class="controls">
+                <label for="difficulty">Nível de dificuldade</label>
+                <select id="difficulty" aria-label="dificuldade">
+                    <option value="F">Fácil (7 tentativas)</option>
+                    <option value="M">Médio (5 tentativas)</option>
+                    <option value="D">Difícil (3 tentativas)</option>
+                </select>
+
+                <div style="height:12px"></div>
+                <div class="row">
+                    <button id="startBtn">Iniciar jogo</button>
+                    <button id="resetBtn" class="secondary" disabled>Reiniciar</button>
+                </div>
+
+                <div style="height:16px"></div>
+
+                <div id="gameControls" style="display:none">
+                    <label for="guess">Digite seu palpite (0-4)</label>
+                    <div class="row">
+                        <input id="guess" type="number" min="0" max="4" placeholder="Seu número" />
+                        <button id="guessBtn">Enviar</button>
+                    </div>
+                    <div class="log" id="log"></div>
+                </div>
+            </div>
+
+            <div class="status">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div>
+                        <div class="muted">Tentativas restantes</div>
+                        <div id="tries" class="big">-</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div class="muted">Pontuação</div>
+                        <div id="score" class="big">1000</div>
+                    </div>
+                </div>
+
+                <div class="log" id="message">Pronto para começar. Escolha a dificuldade e clique em Iniciar.</div>
+            </div>
+        </section>
+
+        <aside class="panel">
+            <h3>Progresso</h3>
+            <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
+            <div class="info-row">
+                <div class="muted">Tentativas usadas: <span id="used">0</span></div>
+                <div class="muted">Máx: <span id="max">7</span></div>
+            </div>
+
+            <div style="height:12px"></div>
+            <div class="muted">Dica: o número está entre 0 e 4.</div>
+
+            <div id="debug" style="margin-top:12px;display:none">
+                <div class="muted">Número (debug): <strong id="secret">-</strong></div>
+            </div>
+
+            <div style="height:12px"></div>
+            <button id="toggleDebug" class="secondary">Mostrar número (debug)</button>
+        </aside>
+
+        <div class="footer">Baseado no programa original em C++. Versão web com interface simples.</div>
+    </main>
+
+    <script>
+        (function () {
+            const startBtn = document.getElementById('startBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const difficulty = document.getElementById('difficulty');
+            const gameControls = document.getElementById('gameControls');
+            const guessInput = document.getElementById('guess');
+            const guessBtn = document.getElementById('guessBtn');
+            const log = document.getElementById('log');
+            const triesEl = document.getElementById('tries');
+            const scoreEl = document.getElementById('score');
+            const message = document.getElementById('message');
+            const meterBar = document.getElementById('meterBar');
+            const usedEl = document.getElementById('used');
+            const maxEl = document.getElementById('max');
+            const toggleDebug = document.getElementById('toggleDebug');
+            const debugBox = document.getElementById('debug');
+            const secretEl = document.getElementById('secret');
+
+            let numero_certo = null;
+            let numero_de_tentativas = 0;
+            let tentativas = 0;
+            let pontos = 1000.0;
+            let nao_acertou = true;
+
+            function calcMaxFromDifficulty(d) {
+                if (d === 'F') return 7;
+                if (d === 'M') return 5;
+                return 3;
+            }
+
+            function startGame() {
+                const d = difficulty.value;
+                numero_de_tentativas = calcMaxFromDifficulty(d);
+                maxEl.textContent = numero_de_tentativas;
+                tentativas = 0;
+                pontos = 1000.0;
+                nao_acertou = true;
+                numero_certo = Math.floor(Math.random() * 5); // 0..4
+
+                // UI
+                gameControls.style.display = '';
+                startBtn.disabled = true;
+                resetBtn.disabled = false;
+                guessInput.value = '';
+                log.innerHTML = '';
+                triesEl.textContent = numero_de_tentativas;
+                scoreEl.textContent = pontos.toFixed(2);
+                message.textContent = 'Jogo iniciado! Faça seu palpite.';
+                meterBar.style.width = '0%';
+                usedEl.textContent = '0';
+                secretEl.textContent = numero_certo;
+            }
+
+            function endGame(won) {
+                startBtn.disabled = false;
+                resetBtn.disabled = true;
+                gameControls.style.display = 'none';
+                if (won) {
+                    message.innerHTML = '<div class="msg ok">Parabéns — você acertou!</div>';
+                } else {
+                    message.innerHTML = '<div class="msg err">Fim de jogo. Tentativas esgotadas.</div>';
+                }
+            }
+
+            function updateProgress() {
+                const usedPercent = (tentativas / numero_de_tentativas) * 100;
+                meterBar.style.width = usedPercent + '%';
+                usedEl.textContent = tentativas;
+                triesEl.textContent = Math.max(0, numero_de_tentativas - tentativas);
+                scoreEl.textContent = pontos.toFixed(2);
+            }
+
+            guessBtn.addEventListener('click', function (e) {
+                const value = Number(guessInput.value);
+                if (!Number.isFinite(value) || value < 0 || value > 4) {
+                    log.innerHTML = '<div class="msg warn">Digite um número entre 0 e 4.</div>';
+                    return;
+                }
+
+                tentativas++;
+                const pontos_perdidos = Math.abs(value - numero_certo) / 2.0;
+                pontos -= pontos_perdidos;
+
+                const acertou = value === numero_certo;
+                const maior = value > numero_certo;
+
+                let linha = document.createElement('div');
+                linha.innerHTML = `Tentativa ${tentativas}: você chutou <strong>${value}</strong>.`;
+
+                if (acertou) {
+                    linha.innerHTML += ' <span style="color:#bbf7d0;font-weight:600">Acertou!</span>';
+                    log.prepend(linha);
+                    nao_acertou = false;
+                    updateProgress();
+                    message.innerHTML = `<div class=\"msg ok\">Você acertou o número em ${tentativas} tentativa(s). Pontuação: ${pontos.toFixed(2)}</div>`;
+                    endGame(true);
+                    return;
+                }
+
+                if (maior) {
+                    linha.innerHTML += ' Número digitado é <strong>maior</strong>.';
+                } else {
+                    linha.innerHTML += ' Número digitado é <strong>menor</strong>.';
+                }
+
+                log.prepend(linha);
+
+                if (tentativas >= numero_de_tentativas) {
+                    updateProgress();
+                    message.innerHTML = `<div class=\"msg err\">Tentativas esgotadas. O número era <strong>${numero_certo}</strong>.<br/>Sua pontuação: ${pontos.toFixed(2)}</div>`;
+                    endGame(false);
+                    return;
+                }
+
+                updateProgress();
+                message.innerHTML = `<div class=\"msg warn\">Errado — continue tentando. Restam ${numero_de_tentativas - tentativas} tentativas.</div>`;
+            });
+
+            startBtn.addEventListener('click', startGame);
+            resetBtn.addEventListener('click', function () {
+                // reset UI
+                startBtn.disabled = false;
+                resetBtn.disabled = true;
+                gameControls.style.display = 'none';
+                log.innerHTML = '';
+                message.textContent = 'Pronto para começar. Escolha a dificuldade e clique em Iniciar.';
+                meterBar.style.width = '0%';
+                triesEl.textContent = '-';
+                scoreEl.textContent = '1000.00';
+                usedEl.textContent = '0';
+                maxEl.textContent = calcMaxFromDifficulty(difficulty.value);
+            });
+
+            toggleDebug.addEventListener('click', function () {
+                if (debugBox.style.display === 'none') {
+                    debugBox.style.display = '';
+                    toggleDebug.textContent = 'Ocultar número (debug)';
+                } else {
+                    debugBox.style.display = 'none';
+                    toggleDebug.textContent = 'Mostrar número (debug)';
+                }
+            });
+
+            // Initialize defaults
+            maxEl.textContent = calcMaxFromDifficulty(difficulty.value);
+            triesEl.textContent = '-';
+            scoreEl.textContent = '1000.00';
+        })();
+    </script>
+</body>
+
+</html>
